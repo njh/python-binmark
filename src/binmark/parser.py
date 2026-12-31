@@ -9,7 +9,6 @@ import os
 import re
 import string
 from collections.abc import Iterable, Iterator
-from decimal import Decimal
 from typing import TypeAlias
 
 Source: TypeAlias = str | bytes | bytearray | Iterable[str] | Iterable[bytes]
@@ -125,9 +124,10 @@ def iter_parse(source: Source) -> Iterator[bytes]:
                     yield bytes.fromhex(text)
 
                 case "integer":
-                    # Not int(), because it has a limit on the number of digits
-                    number = Decimal(text[1:])
-                    if not -128 <= number <= 255:
+                    sign = "-" if text.startswith(".-") else ""
+                    number = sign + (text.lstrip(".-0") or "0")
+                    # Check the length first, because int() has a limit on the number of digits
+                    if len(number) > 4 or not -128 <= int(number) <= 255:
                         raise ParseError(f"integer out of range: {number}", *location)
                     # Negative numbers are stored as two's complement
                     yield bytes([int(number) & 0xFF])
