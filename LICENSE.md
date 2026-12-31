@@ -1,7 +1,7 @@
 The MIT License (MIT)
 =====================
 
-Copyright © 2016 Nicholas Humfrey
+Copyright © 2016-2026 Nicholas Humfrey
 
 Permission is hereby granted, free of charge, to any person
 obtaining a copy of this software and associated documentation
