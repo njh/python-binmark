@@ -26,6 +26,7 @@ ELEMENT = re.compile(
   | (?P<ignored>        [\t\n\v\f\r :-]+ )
   | (?P<comment>        \# [^\n\r]* )
   | (?P<hex_bytes>      (?: [0-9A-Fa-f]{2} )+ )
+  | (?P<binary_byte>    % [01]{8} (?![01]) )
   | (?P<integer>        \. -? [0-9]+ )
   | (?P<quote>          " )
     """,
@@ -123,6 +124,9 @@ def iter_parse(source: Source) -> Iterator[bytes]:
                 case "hex_bytes":
                     yield bytes.fromhex(text)
 
+                case "binary_byte":
+                    yield bytes([int(text[1:], base=2)])
+
                 case "integer":
                     sign = "-" if text.startswith(".-") else ""
                     number = sign + (text.lstrip(".-0") or "0")
@@ -180,6 +184,15 @@ def _describe_problem(text: str, in_string: bool) -> str:
         # Show the bytes, because they could be used in the source instead
         values = [f"0x{byte:02x}" for byte in first.encode("utf-8", "surrogateescape")]
         return f"non-ASCII character in string: {' '.join(values)}"
+
+    if first == "%":
+        rest = text[1:].lstrip("01")
+        digits = len(text) - len(rest) - 1
+        if digits > 8:
+            return "binary byte has more than eight digits"
+        if rest[:1].isdigit():
+            return f"got non-binary digit in binary byte: {rest[0]!r}"
+        return "binary byte has fewer than eight digits"
 
     if first == ".":
         return f"invalid integer: {'-' if second == '-' else '.'} must be followed by a digit"

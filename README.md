@@ -15,6 +15,7 @@ The following characters are supported:
 | Character     | Description                                                    |
 |---------------|----------------------------------------------------------------|
 | 0-9 and a-f   | A byte as hexadecimal. Must be two characters long.            |
+| %nnnnnnnn     | A byte as binary, for flags and bitmaps. Must be eight digits. |
 | Whitespace    | Ignored                                                        |
 | Colon or Dash | Ignored - useful for improving readability                     |
 | .nnn          | A 8-bit decimal integer (-128 to 255)                          |

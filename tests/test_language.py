@@ -10,6 +10,9 @@ import binmark
     ("source", "expected"),
     [
         ("01:23-45 67", "01 23 45 67"),
+        ("%00000010", "02"),
+        ("%11110000 01", "f0 01"),
+        ("%11110000FF", "f0 ff"),
         (".192.168.1.1", "c0 a8 01 01"),
         (".-1 .255", "ff ff"),
         (".10-20", "0a 20"),
@@ -24,7 +27,10 @@ def test_grammar_example(source: str, expected: str) -> None:
     assert binmark.parse(source).hex(" ") == expected
 
 
-@pytest.mark.parametrize("source", ["0 1", '01 "AB', ".256", r"\400", r"\x41"])
+@pytest.mark.parametrize(
+    "source",
+    ["0 1", "%0000001", "%1111000001", "%00000012", '01 "AB', ".256", r"\400", r"\x41"],
+)
 def test_grammar_example_error(source: str) -> None:
     with pytest.raises(binmark.ParseError):
         binmark.parse(source)
@@ -34,6 +40,11 @@ def test_every_hex_byte() -> None:
     for byte in range(256):
         assert binmark.parse(f"{byte:02x}") == bytes([byte])
         assert binmark.parse(f"{byte:02X}") == bytes([byte])
+
+
+def test_every_binary_byte() -> None:
+    for byte in range(256):
+        assert binmark.parse(f"%{byte:08b}") == bytes([byte])
 
 
 def test_every_integer() -> None:
