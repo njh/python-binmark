@@ -198,7 +198,7 @@ Then to run the tests, the linter and the type checker:
     mypy
 
 The files in `tests/fixtures` are copied from the
-[C version](https://github.com/njh/binmark/tree/main/tests), to check that both behave the same.
+[C version](https://github.com/njh/binmark/tree/main/tests/fixtures), to check that both behave the same.
 
 
 License

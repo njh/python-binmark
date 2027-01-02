@@ -1,6 +1,6 @@
 """Run the test files that are shared with the C version.
 
-They are copied from https://github.com/njh/binmark/tree/main/tests
+They are copied from https://github.com/njh/binmark/tree/main/tests/fixtures
 
 .bm     : the input file
 .expect : the expected output, in hexadecimal
