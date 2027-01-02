@@ -11,4 +11,4 @@ from binmark.parser import ParseError, iter_parse, parse, parse_file
 
 __all__ = ["ParseError", "iter_parse", "parse", "parse_file"]
 
-__version__ = "0.1.0"
+__version__ = "2.1.0"
